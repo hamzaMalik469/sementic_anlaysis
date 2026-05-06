@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+
+{% block title %}Result - Sentiment Analysis{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h2 class="text-center mb-4">
+            <i class="bi bi-bar-chart-fill text-primary me-2"></i>
+            Analysis Result
+        </h2>
+
+        <!-- Sentiment Result Card -->
+        <div class="card shadow-lg border-0 rounded-4 mb-4">
+            <div class="card-body p-4 text-center">
+                <!-- Sentiment Icon -->
+                {% if result.sentiment == 'Positive' %}
+                <div class="sentiment-icon positive-bg rounded-circle d-inline-flex
+                     align-items-center justify-content-center mb-3"
+                     style="width:100px;height:100px;background:#d4edda;">
+                    <i class="bi bi-emoji-smile-fill display-3 text-success"></i>
+                </div>
+                <h2 class="text-success fw-bold">{{ result.sentiment }}</h2>
+                {% elif result.sentiment == 'Negative' %}
+                <div class="sentiment-icon rounded-circle d-inline-flex
+                     align-items-center justify-content-center mb-3"
+                     style="width:100px;height:100px;background:#f8d7da;">
+                    <i class="bi bi-emoji-frown-fill display-3 text-danger"></i>
+                </div>
+                <h2 class="text-danger fw-bold">{{ result.sentiment }}</h2>
+                {% else %}
+                <div class="sentiment-icon rounded-circle d-inline-flex
+                     align-items-center justify-content-center mb-3"
+                     style="width:100px;height:100px;background:#fff3cd;">
+                    <i class="bi bi-emoji-neutral-fill display-3 text-warning"></i>
+                </div>
+                <h2 class="text-warning fw-bold">{{ result.sentiment }}</h2>
+                {% endif %}
+
+                <!-- Confidence -->
+                <p class="lead">
+                    Confidence Score:
+                    <span class="fw-bold">{{ result.confidence }}%</span>
+                </p>
+
+                <!-- Confidence Progress Bar -->
+                <div class="progress mb-3" style="height: 25px;">
+                    {% if result.sentiment == 'Positive' %}
+                    <div class="progress-bar bg-success progress-bar-striped progress-bar-animated" style="width: {{ result.confidence }}%;">
+                        {{ result.confidence }}%
+                    </div>
+                    {% elif result.sentiment == 'Negative' %}
+                    <div class="progress-bar bg-danger progress-bar-striped progress-bar-animated" style="width: {{ result.confidence }}%;">
+                        {{ result.confidence }}%
+                    </div>
+                    {% else %}
+                    <div class="progress-bar bg-warning progress-bar-striped progress-bar-animated" style="width: {{ result.confidence }}%;">
+                        {{ result.confidence }}%
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Score Breakdown -->
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="card border-success rounded-3 text-center p-3">
+                    <i class="bi bi-hand-thumbs-up-fill text-success display-6"></i>
+                    <h5 class="mt-2">Positive</h5>
+                    <h3 class="text-success">{{ result.positive_score }}%</h3>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-danger rounded-3 text-center p-3">
+                    <i class="bi bi-hand-thumbs-down-fill text-danger display-6"></i>
+                    <h5 class="mt-2">Negative</h5>
+                    <h3 class="text-danger">{{ result.negative_score }}%</h3>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-warning rounded-3 text-center p-3">
+                    <i class="bi bi-dash-circle-fill text-warning display-6"></i>
+                    <h5 class="mt-2">Neutral</h5>
+                    <h3 class="text-warning">{{ result.neutral_score }}%</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chart -->
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+            <div class="card-body p-4">
+                <h5 class="card-title">
+                    <i class="bi bi-pie-chart-fill text-primary me-2"></i>
+                    Sentiment Distribution
+                </h5>
+                <div class="row">
+                    <div class="col-md-6">
+                        <canvas id="sentimentPieChart" height="250"></canvas>
+                    </div>
+                    <div class="col-md-6">
+                        <canvas id="sentimentBarChart" height="250"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Details -->
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+            <div class="card-body p-4">
+                <h5 class="card-title">
+                    <i class="bi bi-info-circle-fill text-primary me-2"></i>
+                    Analysis Details
+                </h5>
+                <table class="table table-bordered mt-3">
+                    <tr>
+                        <th>Original Text</th>
+                        <td>{{ result.original_text }}</td>
+                    </tr>
+                    <tr>
+                        <th>Cleaned Text</th>
+                        <td>{{ result.cleaned_text }}</td>
+                    </tr>
+                    <tr>
+                        <th>Word Count</th>
+                        <td>{{ result.word_count }}</td>
+                    </tr>
+                    <tr>
+                        <th>Character Count</th>
+                        <td>{{ result.char_count }}</td>
+                    </tr>
+                    <tr>
+                        <th>Analysis Method</th>
+                        <td>{{ result.method }}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Analyze More Button -->
+        <div class="text-center">
+            <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg rounded-3">
+                <i class="bi bi-arrow-repeat me-2"></i>Analyze More Text
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Pie Chart
+    const pieCtx = document.getElementById('sentimentPieChart').getContext('2d');
+    new Chart(pieCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Positive', 'Negative', 'Neutral'],
+            datasets: [{
+                data: [
+                    {{ result.positive_score }},
+                    {{ result.negative_score }},
+                    {{ result.neutral_score }}
+                ],
+                backgroundColor: ['#198754', '#dc3545', '#ffc107'],
+                borderWidth: 2,
+                borderColor: '#fff'
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'bottom' }
+            }
+        }
+    });
+
+    // Bar Chart
+    const barCtx = document.getElementById('sentimentBarChart').getContext('2d');
+    new Chart(barCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Positive', 'Negative', 'Neutral'],
+            datasets: [{
+                label: 'Score (%)',
+                data: [
+                    {{ result.positive_score }},
+                    {{ result.negative_score }},
+                    {{ result.neutral_score }}
+                ],
+                backgroundColor: ['#198754', '#dc3545', '#ffc107'],
+                borderRadius: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100
+                }
+            },
+            plugins: {
+                legend: { display: false }
+            }
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}About - Sentiment Analysis System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h2 class="text-center mb-4">
+            <i class="bi bi-info-circle-fill text-primary me-2"></i>
+            About This Project
+        </h2>
+
+        <div class="card shadow-sm border-0 rounded-4 mb-4">
+            <div class="card-body p-4">
+                <h4>Sentiment Analysis of Text</h4>
+                <p>
+                    This system is a <strong>Final Year Project</strong> developed as part of the
+                    <strong>Bachelor of Science in Computer Science (2022-2026)</strong> program at
+                    <strong>The Islamia University of Bahawalpur, Bahawalnagar Campus</strong>.
+                </p>
+                <p>
+                    The system uses <strong>Natural Language Processing (NLP)</strong> and
+                    <strong>Machine Learning (ML)</strong> techniques to automatically analyze
+                    text and determine its emotional tone — whether it is
+                    <span class="text-success fw-bold">Positive</span>,
+                    <span class="text-danger fw-bold">Negative</span>, or
+                    <span class="text-warning fw-bold">Neutral</span>.
+                </p>
+            </div>
+        </div>
+
+        <div class="card shadow-sm border-0 rounded-4 mb-4">
+            <div class="card-body p-4">
+                <h4><i class="bi bi-people-fill text-primary me-2"></i>Team Members</h4>
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <div class="card bg-light p-3 text-center">
+                            <i class="bi bi-person-circle display-4 text-primary"></i>
+                            <h5 class="mt-2">Usman Ghani</h5>
+                            <p class="text-muted mb-0">R.NO: F22NDOCS1M01154</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card bg-light p-3 text-center">
+                            <i class="bi bi-person-circle display-4 text-primary"></i>
+                            <h5 class="mt-2">Zaheer Riaz</h5>
+                            <p class="text-muted mb-0">R.NO: F22NDOCS1M01157</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm border-0 rounded-4 mb-4">
+            <div class="card-body p-4">
+                <h4><i class="bi bi-mortarboard-fill text-primary me-2"></i>Supervisor</h4>
+                <div class="card bg-light p-3 text-center mt-3">
+                    <i class="bi bi-person-badge-fill display-4 text-success"></i>
+                    <h5 class="mt-2">Mr. Majid Hussain</h5>
+                    <p class="text-muted mb-0">Department of Computer Science</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-body p-4">
+                <h4><i class="bi bi-code-slash text-primary me-2"></i>Technologies Used</h4>
+                <div class="row mt-3">
+                    <div class="col-6 col-md-3 text-center mb-3">
+                        <span class="badge bg-primary fs-6 p-2">Python</span>
+                    </div>
+                    <div class="col-6 col-md-3 text-center mb-3">
+                        <span class="badge bg-success fs-6 p-2">Flask</span>
+                    </div>
+                    <div class="col-6 col-md-3 text-center mb-3">
+                        <span class="badge bg-info fs-6 p-2">NLTK</span>
+                    </div>
+                    <div class="col-6 col-md-3 text-center mb-3">
+                        <span class="badge bg-warning text-dark fs-6 p-2">Scikit-learn</span>
+                    </div>
+                    <div class="col-6 col-md-3 text-center mb-3">
+                        <span class="badge bg-danger fs-6 p-2">TextBlob</span>
+                    </div>
+                    <div class="col-6 col-md-3 text-center mb-3">
+                        <span class="badge bg-secondary fs-6 p-2">SQLite</span>
+                    </div>
+                    <div class="col-6 col-md-3 text-center mb-3">
+                        <span class="badge bg-dark fs-6 p-2">Bootstrap 5</span>
+                    </div>
+                    <div class="col-6 col-md-3 text-center mb-3">
+                        <span class="badge bg-primary fs-6 p-2">Chart.js</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
